@@ -1,5 +1,4 @@
-import { useState, useEffect, useLayoutEffect, useCallback } from "react";
-import { Link } from "react-router-dom";
+import { useState, useEffect, useLayoutEffect, useCallback, useRef } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faArrowRight, faHeart, faSearch, faXmark,
@@ -98,6 +97,9 @@ export default function Gallery() {
   const [searchTerm, setSearchTerm] = useState("");
   const [favorites, setFavorites] = useState([]);
 
+    const closeButtonRef = useRef(null);
+  const previousFocusRef = useRef(null);
+
   // Refresh hone par page top par aayega
   useLayoutEffect(() => {
     window.history.scrollRestoration = "manual";
@@ -112,9 +114,13 @@ export default function Gallery() {
     return categoryMatch && searchMatch;
   });
 
-  // Open and Close Image
-  const openImage = (image) => setSelectedImage(image);
-  const closeImage = () => setSelectedImage(null);
+// Open and Close Image
+const openImage = (image) => {
+  previousFocusRef.current = document.activeElement;
+  setSelectedImage(image);
+};
+
+const closeImage = () => setSelectedImage(null);
 
   // Previous and Next Image
 const changeImage = useCallback((direction) => {
@@ -138,23 +144,26 @@ const changeImage = useCallback((direction) => {
     );
   };
 
-  // Keyboard Controls
-  useEffect(() => {
-    if (!selectedImage) return;
+ useEffect(() => {
+  if (!selectedImage) return;
 
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") closeImage();
-      if (event.key === "ArrowRight") changeImage(1);
-      if (event.key === "ArrowLeft") changeImage(-1);
-    };
+  closeButtonRef.current?.focus();
 
-    document.addEventListener("keydown", handleKeyDown);
-    document.body.classList.add("overflow-hidden");
+  const handleKeyDown = (event) => {
+    if (event.key === "Escape") closeImage();
+    if (event.key === "ArrowRight") changeImage(1);
+    if (event.key === "ArrowLeft") changeImage(-1);
+  };
 
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-      document.body.classList.remove("overflow-hidden");
-    };
+  document.addEventListener("keydown", handleKeyDown);
+  document.body.classList.add("overflow-hidden");
+
+  return () => {
+    document.removeEventListener("keydown", handleKeyDown);
+    document.body.classList.remove("overflow-hidden");
+
+    previousFocusRef.current?.focus();
+  };
 }, [selectedImage, filteredImages, changeImage]);
 
   return (
@@ -185,12 +194,12 @@ const changeImage = useCallback((direction) => {
             Every picture tells a little story of us.
           </p>
 
-          <Link
-            to="#gallery"
-            className="mt-10 inline-flex items-center gap-3 rounded-full bg-[#C8F45A] px-8 py-4 text-sm font-extrabold text-[#292329] transition duration-300 hover:-translate-y-1 hover:bg-[#F23883] hover:text-white"
-          >
-            Explore Gallery <FontAwesomeIcon icon={faArrowRight} />
-          </Link>
+          <a
+  href="#gallery"
+  className="mt-10 inline-flex items-center gap-3 rounded-full bg-[#C8F45A] px-8 py-4 text-sm font-extrabold text-[#292329] transition duration-300 hover:-translate-y-1 hover:bg-[#F23883] hover:text-white"
+>
+  Explore Gallery <FontAwesomeIcon icon={faArrowRight} />
+</a>
 
         </div>
       </section>
@@ -349,14 +358,18 @@ const changeImage = useCallback((direction) => {
 
       {/* LIGHTBOX */}
       {selectedImage && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#292329]/95 p-4 backdrop-blur-md"
-          onClick={closeImage}
-        >
+    <div
+  role="dialog"
+  aria-modal="true"
+  aria-label="Gallery image preview"
+  className="fixed inset-0 z-[100] flex items-center justify-center bg-[#292329]/95 p-4 backdrop-blur-md"
+  onClick={closeImage}
+>
 
-          <button
-            onClick={closeImage}
-            aria-label="Close image"
+         <button
+  ref={closeButtonRef}
+  onClick={closeImage}
+  aria-label="Close image"
             className="absolute right-6 top-5 text-3xl text-white transition hover:text-[#F23883]"
           >
             <FontAwesomeIcon icon={faXmark} />
