@@ -1,4 +1,4 @@
-import  { useEffect } from "react";
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
@@ -22,6 +22,13 @@ export default function Home() {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 
     const elements = document.querySelectorAll(".reveal");
+
+    if (!("IntersectionObserver" in window)) {
+  elements.forEach((element) => {
+    element.classList.add("is-visible");
+  });
+  return;
+}
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -119,8 +126,7 @@ export default function Home() {
           <div className="max-w-3xl text-white reveal">
 
             <div className="inline-flex items-center gap-2 bg-[#C8F45A] text-[#292329] px-5 py-2 rounded-full text-xs md:text-sm font-bold tracking-wider mb-7">
-              <FontAwesomeIcon icon={faMugHot} /> WELCOME TO MIMI CAFÉ
-            </div>
+<FontAwesomeIcon icon={faMugHot} aria-hidden="true" /> WELCOME TO MIMI CAFÉ            </div>
 
             <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold leading-[1.1] mb-7">
               Good Food.
@@ -167,7 +173,7 @@ export default function Home() {
 
             <div className="reveal pt-5 md:pt-0">
               <p className="text-[#F23883] uppercase tracking-[4px] text-sm font-bold mb-4">
-                <FontAwesomeIcon icon={faMugHot} className="mr-2" /> About Our Café
+                <FontAwesomeIcon icon={faMugHot} aria-hidden="true"  className="mr-2" /> About Our Café
               </p>
 
               <h2 className="text-4xl md:text-6xl font-extrabold text-[#292329] dark:text-[#FFF5EC] leading-tight mb-7">
@@ -328,7 +334,7 @@ export default function Home() {
 
                 <FontAwesomeIcon icon={faQuoteLeft} className="absolute top-7 right-8 text-4xl text-[#F23883]/15" />
 
-                <div className="flex gap-1 text-[#F23883] mb-6" aria-label="5 out of 5 stars">
+                <div className="flex gap-1 text-[#F23883] mb-6" role="img"  aria-label="5 out of 5 stars">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <FontAwesomeIcon icon={faStar} key={star} aria-hidden="true" />
                   ))}
@@ -370,7 +376,7 @@ export default function Home() {
         <div className="relative z-10 max-w-4xl mx-auto px-6 text-center reveal">
 
           <div className="w-16 h-16 bg-[#C8F45A] text-[#292329] rounded-full flex items-center justify-center text-2xl mx-auto mb-7">
-            <FontAwesomeIcon icon={faMugHot} />
+            <FontAwesomeIcon icon={faMugHot} aria-hidden="true" />
           </div>
 
           <h2 className="text-4xl md:text-6xl font-extrabold text-white leading-tight mb-6">
