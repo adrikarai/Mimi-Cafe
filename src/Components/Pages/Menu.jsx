@@ -89,8 +89,17 @@ const offers = [
 export default function Menu() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [searchTerm, setSearchTerm] = useState("");
-  const [favorites, setFavorites] = useState([]);
-  const [showFavorites, setShowFavorites] = useState(false);
+const [favorites, setFavorites] = useState(() => {
+  try {
+    const savedFavorites = JSON.parse(
+      localStorage.getItem("mimiFavorites") || "[]"
+    );
+
+    return Array.isArray(savedFavorites) ? savedFavorites : [];
+  } catch {
+    return [];
+  }
+});  const [showFavorites, setShowFavorites] = useState(false);
 
   // REFRESH PAR PAGE TOP
   useEffect(() => {
@@ -115,9 +124,21 @@ export default function Menu() {
   }, [activeCategory, searchTerm, showFavorites, favorites]);
 
   // ADD OR REMOVE FAVOURITES
-  const toggleFavorite = (itemName) => {
-    setFavorites((previous) => previous.includes(itemName) ? previous.filter((name) => name !== itemName) : [...previous, itemName]);
-  };
+// ADD OR REMOVE FAVOURITES
+const toggleFavorite = (itemName) => {
+  setFavorites((previous) => {
+    const updatedFavorites = previous.includes(itemName)
+      ? previous.filter((name) => name !== itemName)
+      : [...previous, itemName];
+
+    localStorage.setItem(
+      "mimiFavorites",
+      JSON.stringify(updatedFavorites)
+    );
+
+    return updatedFavorites;
+  });
+};
 
   // SELECT CATEGORY
   const selectCategory = (category) => {
