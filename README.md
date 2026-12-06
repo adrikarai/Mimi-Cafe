@@ -37,8 +37,7 @@ The website focuses on clean UI/UX, responsive layouts, smooth interactions and 
 | Home | Introduction to MIMI Café and its offerings. |
 | Menu | Explore different food and beverage categories. |
 | Gallery | Browse café images, filter categories and search moments. |
-| About | Learn more about MIMI Café. |
-| Contact | Contact form, café details and Google Map. |
+| Contact | Contact form, café details and Google Maps. |
 
 ---
 
@@ -52,38 +51,40 @@ The website focuses on clean UI/UX, responsive layouts, smooth interactions and 
 - HTML5 – Website structure
 - LocalStorage – Saving contact form submissions
 - Vite – Development and build tool
-- Git & GitHub – Version control and project hosting
-- Vercel – Deployment
+- Git & GitHub – Version control and source code hosting
 
 ---
 
 ## 📂 Project Structure
 
 ```text
-MIMI-Cafe/
+Mimi-Cafe/
 │
 ├── public/
 │
 ├── src/
 │   ├── assets/
-│   │   ├── images/
-│   │   └── css/
+│   │   ├── css/
+│   │   │   └── style.css
+│   │   └── images/
 │   │
 │   ├── Components/
-│   │   ├── Header/
-│   │   ├── Footer/
+│   │   ├── Common/
+│   │   │   ├── Header.jsx
+│   │   │   └── Footer.jsx
+│   │   │
 │   │   └── Pages/
 │   │       ├── Home.jsx
 │   │       ├── Menu.jsx
-│   │       ├── About.jsx
 │   │       ├── Gallery.jsx
-│   │       └── Contact.jsx
+│   │       ├── Contact.jsx
+│   │       └── Web.jsx
 │   │
-│   ├── App.jsx
 │   └── main.jsx
 │
 ├── index.html
 ├── package.json
+├── vite.config.js
 └── README.md
 ```
 
@@ -96,13 +97,13 @@ Follow these steps to run the project locally.
 **1. Clone the repository**
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/adrikarai/Mimi-Cafe.git
 ```
 
 **2. Open the project folder**
 
 ```bash
-cd MIMI-Cafe
+cd Mimi-Cafe
 ```
 
 **3. Install dependencies**
@@ -127,43 +128,22 @@ http://localhost:5173
 
 ## 📸 Screenshots
 
-Add your actual project screenshots in the following folder:
-
-```text
-public/screenshots/
-```
+Project screenshots can be added in the `public/screenshots/` folder.
 
 Suggested screenshots:
 
 - Home Page
 - Menu Page
-- About Page
 - Gallery Page
 - Contact Page
-
-### Home Page
-
-![MIMI Café Home Page](public/screenshots/home.png)
-
-### Menu Page
-
-![MIMI Café Menu Page](public/screenshots/menu.png)
-
-### Gallery Page
-
-![MIMI Café Gallery Page](public/screenshots/gallery.png)
-
-### Contact Page
-
-![MIMI Café Contact Page](public/screenshots/contact.png)
 
 ---
 
 ## 🌐 Live Demo
 
-**Live Website:** [Add Your Vercel Website URL Here](YOUR_VERCEL_LIVE_URL)
+**Live Website:** Not deployed yet.
 
-**GitHub Repository:** [View Source Code](YOUR_GITHUB_REPOSITORY_URL)
+**GitHub Repository:** [View Source Code](https://github.com/adrikarai/Mimi-Cafe)
 
 ---
 
@@ -182,7 +162,7 @@ MIMI Café is designed to work across different screen sizes:
 
 This project is developed as part of the Milestone 1 – Web Foundation project for the Full Stack + AI Engineering Program.
 
-The main objective is to demonstrate frontend development skills, responsive UI/UX design, React components, routing, JavaScript functionality and deployment.
+The main objective is to demonstrate frontend development skills, responsive UI/UX design, React components, routing, JavaScript functionality and project management using Git and GitHub.
 
 ---
 
