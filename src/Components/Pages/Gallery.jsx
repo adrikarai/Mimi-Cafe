@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useLayoutEffect } from "react";
+import { useState, useEffect, useLayoutEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -117,14 +117,19 @@ export default function Gallery() {
   const closeImage = () => setSelectedImage(null);
 
   // Previous and Next Image
-  const changeImage = (direction) => {
-    if (!selectedImage || !filteredImages.length) return;
+const changeImage = useCallback((direction) => {
+  if (!selectedImage || !filteredImages.length) return;
 
-    const currentIndex = filteredImages.findIndex((item) => item.id === selectedImage.id);
-    const nextIndex = (currentIndex + direction + filteredImages.length) % filteredImages.length;
+  const currentIndex = filteredImages.findIndex(
+    (item) => item.id === selectedImage.id
+  );
 
-    setSelectedImage(filteredImages[nextIndex]);
-  };
+  const nextIndex =
+    (currentIndex + direction + filteredImages.length) %
+    filteredImages.length;
+
+  setSelectedImage(filteredImages[nextIndex]);
+}, [selectedImage, filteredImages]);
 
   // Favourite Toggle
   const toggleFavorite = (id) => {
@@ -150,7 +155,7 @@ export default function Gallery() {
       document.removeEventListener("keydown", handleKeyDown);
       document.body.classList.remove("overflow-hidden");
     };
-  }, [selectedImage, filteredImages]);
+}, [selectedImage, filteredImages, changeImage]);
 
   return (
     <main className="overflow-hidden bg-[#FFF5EC] text-[#292329] transition-colors duration-300 dark:bg-[#1F1B1D] dark:text-[#FFF5EC]">

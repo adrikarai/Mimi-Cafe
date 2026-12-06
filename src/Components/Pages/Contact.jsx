@@ -1,5 +1,5 @@
 
-import React, { useState, useLayoutEffect } from "react";
+import { useState, useLayoutEffect } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faLocationDot, faPhone, faEnvelope, faClock,
@@ -42,9 +42,9 @@ export default function Contact() {
       setToast(true);
 
       setTimeout(() => setToast(false), 4000);
-    } catch (error) {
-      alert("Unable to save your message. Please try again.");
-    }
+   } catch {
+  alert("Unable to save your message. Please try again.");
+}
   };
 
   return (
