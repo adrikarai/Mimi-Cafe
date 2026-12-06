@@ -21,23 +21,52 @@ export default function Contact() {
   }, []);
 
   // Form input handle karna
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
+ const handleChange = (e) => {
+  const { name, value } = e.target;
+
+  setFormData((previous) => ({
+    ...previous,
+    [name]: value,
+  }));
+};
 
   // Form submit aur localStorage
   const handleSubmit = (e) => {
     e.preventDefault();
+    const hasEmptyField = Object.values(formData).some(
+  (value) => !value.trim()
+);
+
+if (hasEmptyField) {
+  alert("Please fill in all fields.");
+  return;
+}
 
     try {
-      const oldData = JSON.parse(localStorage.getItem("mimiContactData")) || [];
+const storedData = JSON.parse(
+  localStorage.getItem("mimiContactData") || "[]"
+);
 
-      const newData = [
-        ...oldData,
-        { ...formData, id: Date.now(), date: new Date().toLocaleString() }
-      ];
+const oldData = Array.isArray(storedData) ? storedData : [];
 
-      localStorage.setItem("mimiContactData", JSON.stringify(newData));
+const cleanedData = {
+  ...formData,
+  name: formData.name.trim(),
+  email: formData.email.trim().toLowerCase(),
+  phone: formData.phone.trim(),
+  service: formData.service.trim(),
+  message: formData.message.trim(),
+};
+
+oldData.push({
+  ...cleanedData,
+  id: Date.now(),
+  date: new Date().toISOString(),
+});
+
+localStorage.setItem("mimiContactData", JSON.stringify(oldData));
+
+
       setFormData(initialForm);
       setToast(true);
 
@@ -58,8 +87,10 @@ export default function Contact() {
           </span>
 
           <div>
-            <p className="font-bold">Message Submitted!</p>
-            <p className="text-sm text-gray-300">Your message made our day! Thanks for connecting with MIMI!</p>
+       <p className="font-bold">Message Saved!</p>
+<p className="text-sm text-gray-300">
+  Your message has been saved in this browser. Thanks for connecting with MIMI!
+</p>
           </div>
 
           <button type="button" onClick={() => setToast(false)} aria-label="Close notification" className="ml-2 text-gray-300 hover:text-white">
@@ -238,6 +269,7 @@ export default function Contact() {
               {/* SUBMIT BUTTON */}
               <button
                 type="submit"
+  aria-label="Save contact message"
                 className="flex w-full items-center justify-center gap-3 rounded-xl bg-[#F23883] py-4 font-bold text-white transition duration-300 hover:bg-[#D92770] hover:shadow-lg"
               >
                 Send Message <FontAwesomeIcon icon={faPaperPlane} />
