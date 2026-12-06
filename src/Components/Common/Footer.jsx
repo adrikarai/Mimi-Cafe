@@ -1,10 +1,10 @@
-import React from "react";
+
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import {
-  faMugHot, faLocationDot, faPhone, faEnvelope,
-  faClock, faArrowRight
+faMugHot, faLocationDot, faPhone, faEnvelope,
+faArrowRight
 } from "@fortawesome/free-solid-svg-icons";
 
 import {
@@ -59,15 +59,16 @@ export default function Footer() {
 
             <div className="flex gap-3 mt-6">
               {socialLinks.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.label}
-                  className={`w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-[#FFF5EC] hover:bg-[#F23883] hover:-translate-y-1 transition-all duration-300 ${focusStyle}`}
-                >
-                  <FontAwesomeIcon icon={social.icon} />
+               <a
+  key={social.label}
+  href={social.link}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label={social.label}
+  title={social.label}
+  className={`w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-[#FFF5EC] hover:bg-[#F23883] hover:-translate-y-1 transition-all duration-300 ${focusStyle}`}
+>
+         <FontAwesomeIcon icon={social.icon} aria-hidden="true" />
                 </a>
               ))}
             </div>
@@ -86,7 +87,11 @@ export default function Footer() {
                     onClick={scrollToTop}
                     className={`group flex items-center gap-2 text-sm text-[#D8C9D0] dark:text-[#B9AAB4] hover:text-[#F23883] transition-all duration-300 ${focusStyle}`}
                   >
-                    <FontAwesomeIcon icon={faArrowRight} className="text-xs text-[#F23883] group-hover:translate-x-1 transition-transform" />
+               <FontAwesomeIcon
+  icon={faArrowRight}
+  aria-hidden="true"
+  className="text-xs text-[#F23883] group-hover:translate-x-1 transition-transform"
+/>
                     {item.name}
                   </Link>
                 </li>
@@ -100,7 +105,7 @@ export default function Footer() {
             <h3 className="text-lg font-bold mb-6 text-[#C8F45A]">Opening Hours</h3>
 
             <div className="flex items-start gap-3 mb-5">
-              <FontAwesomeIcon icon={faClock} className="text-[#F23883] mt-1" />
+       <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
               <div className="text-sm text-[#D8C9D0] dark:text-[#B9AAB4] space-y-2">
                 <p className="font-semibold text-[#FFF5EC]">Monday - Friday</p>
                 <p>10:00 AM - 10:00 PM</p>
@@ -108,7 +113,7 @@ export default function Footer() {
             </div>
 
             <div className="flex items-start gap-3">
-              <FontAwesomeIcon icon={faClock} className="text-[#F23883] mt-1" />
+<FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
               <div className="text-sm text-[#D8C9D0] dark:text-[#B9AAB4] space-y-2">
                 <p className="font-semibold text-[#FFF5EC]">Saturday - Sunday</p>
                 <p>09:00 AM - 11:00 PM</p>
@@ -134,14 +139,14 @@ export default function Footer() {
                 </li>
 
                 <li className="flex items-center gap-3">
-                  <FontAwesomeIcon icon={faPhone} className="text-[#F23883]" />
+                  <FontAwesomeIcon icon={faPhone} className="text-[#F23883]" aria-hidden="true" />
                   <a href="tel:+917878008871" className={`hover:text-[#C8F45A] transition ${focusStyle}`}>
                     +91 7878008871
                   </a>
                 </li>
 
                 <li className="flex items-center gap-3">
-                  <FontAwesomeIcon icon={faEnvelope} className="text-[#F23883]" />
+                  <FontAwesomeIcon icon={faEnvelope} className="text-[#F23883]" aria-hidden="true"  />
                   <a href="mailto:hello@mimicafe.com" className={`hover:text-[#C8F45A] transition break-all ${focusStyle}`}>
                     hello@mimicafe.com
                   </a>
@@ -172,7 +177,7 @@ export default function Footer() {
             </p>
 
             <p className="text-sm text-[#D8C9D0] dark:text-[#B9AAB4]">
-              Made with <span className="text-[#F23883]">♥</span> for Mimi lovers.
+            Made with <span className="text-[#F23883]" aria-hidden="true">♥</span> for Mimi lovers.
             </p>
           </div>
         </div>

@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
@@ -43,11 +43,26 @@ export default function Header() {
     return () => mediaQuery.removeEventListener('change', handleSystemTheme);
   }, []);
 
-  // Close Mobile Menu and Scroll to Top on Page Change
-  useEffect(() => {
-    setIsOpen(false);
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  }, [location.pathname]);
+// Scroll to Top on Page Change
+useEffect(() => {
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+}, [location.pathname]);
+
+
+// Close Mobile Menu with Escape Key
+useEffect(() => {
+  const handleEscape = (event) => {
+    if (event.key === 'Escape') {
+      setIsOpen(false);
+    }
+  };
+
+  document.addEventListener('keydown', handleEscape);
+
+  return () => {
+    document.removeEventListener('keydown', handleEscape);
+  };
+}, []);
 
   // Navigate and Scroll to Top
   const handleNavigation = (path) => {
@@ -67,7 +82,7 @@ export default function Header() {
 
   return (
     <header className="bg-[#FFF5EC] dark:bg-[#1F1B1D] shadow-md  top-0 z-50 transition-colors duration-300">
-      <nav className="max-w-7xl mx-auto px-5 md:px-8 py-3 flex items-center justify-between">
+<nav aria-label="Main navigation" className="max-w-7xl mx-auto px-5 md:px-8 py-3 flex items-center justify-between">
 
         {/* Logo */}
         <Link to="/" onClick={() => handleNavigation('/')} aria-label="Mimi Café Home" className={`flex items-center gap-2 shrink-0 ${focusStyle}`}>
@@ -128,7 +143,7 @@ export default function Header() {
 
       {/* Mobile Navigation */}
       {isOpen && (
-        <div id="mobile-navigation" className="md:hidden bg-[#FFF5EC] dark:bg-[#1F1B1D] border-t border-[#F23883]/20 px-5 py-5 shadow-lg">
+       <div id="mobile-navigation" aria-label="Mobile navigation" className="md:hidden bg-[#FFF5EC] dark:bg-[#1F1B1D] border-t border-[#F23883]/20 px-5 py-5 shadow-lg">
           <ul className="flex flex-col gap-2">
             {navLinks.map((item) => (
               <li key={item.name}>
