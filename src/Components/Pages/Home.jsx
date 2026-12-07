@@ -143,9 +143,6 @@ export default function Home() {
                 Explore Menu <FontAwesomeIcon icon={faArrowRight} />
               </Link>
 
-              <Link to="/#about" className={`inline-flex items-center gap-3 bg-[#C8F45A] text-[#292329] px-8 py-4 rounded-full font-bold hover:bg-white hover:-translate-y-1 transition duration-300 ${focusStyle}`}>
-                Discover More <FontAwesomeIcon icon={faArrowRight} />
-              </Link>
             </div>
           </div>
         </div>
